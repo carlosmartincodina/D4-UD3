@@ -1,0 +1,16 @@
+<html>
+	<head>
+		<title>Compra realizada</title>
+	</head>
+	<body>
+		<h1>Compra realizada</h1>
+		<p th:text="'Gracias, ' + ${cliente.nombre} + '. Esta es tu compra:'"></p>
+		<ul>
+			<li th:each="c : ${comprados}" th:text="${c.key} + ': ' + ${c.value} + ' unidades'"></li>
+		</ul>
+		<p th:text="'Importe total: ' + ${total} + ' euros'"></p>
+		<form th:action="@{/carrito}" method="GET">
+			<button type="submit">Volver al carrito</button>
+		</form>
+	</body>
+</html>

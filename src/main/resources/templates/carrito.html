@@ -1,0 +1,27 @@
+<html>
+	<head>
+		<title>Carrito</title>
+	</head>
+	<body>
+		<h1>Tienda de bebidas españolas</h1>
+		<p th:text="'Hola, ' + ${cliente.nombre}"></p>
+		<ul th:if="${!avisos.isEmpty()}">
+			<li th:each="aviso : ${avisos}" th:text="${aviso}"></li>
+		</ul>
+		<form method="POST" th:object="${carrito}">
+			<ul th:if="${#fields.hasErrors('*')}">
+				<li th:each="error : ${#fields.errors('*')}" th:text="${error}"></li>
+			</ul>
+			<ul>
+				<li th:each="p : ${precios}">
+					<span th:text="${p.key} + ' - Precio: ' + ${p.value} + ' euros - Stock provisional: ' + ${stock.get(p.key)} + ' - Cantidad: '"></span>
+					<input type="number" th:name="'cantidades[' + ${p.key} + ']'" th:value="${carrito.cantidades.get(p.key)}">
+				</li>
+			</ul>
+			<p>El stock es provisional.</p>
+			<p th:text="'Importe provisional de la compra: ' + ${total} + ' euros'"></p>
+			<button type="submit" th:formaction="@{/actualizar}">Actualizar carrito</button>
+			<button type="submit" th:formaction="@{/finalizar}">Finalizar compra</button>
+		</form>
+	</body>
+</html>

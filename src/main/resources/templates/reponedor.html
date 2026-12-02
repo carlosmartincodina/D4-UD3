@@ -1,0 +1,21 @@
+<html>
+	<head>
+		<title>Reponedor</title>
+	</head>
+	<body>
+		<h1>Reponedor de stock</h1>
+		<p th:if="${mensaje != null}" th:text="${mensaje}"></p>
+		<form th:action="@{/reponedor}" method="POST" th:object="${reposicion}">
+			<ul th:if="${#fields.hasErrors('*')}">
+				<li th:each="error : ${#fields.errors('*')}" th:text="${error}"></li>
+			</ul>
+			<ul>
+				<li th:each="producto : ${productos}">
+					<span th:text="${producto} + ' - Stock actual: ' + ${stockActual.get(producto)} + ' - Nuevo stock: '"></span>
+					<input type="number" th:name="'stock[' + ${producto} + ']'" th:value="${reposicion.stock.get(producto)}">
+				</li>
+			</ul>
+			<button type="submit">Actualizar stock</button>
+		</form>
+	</body>
+</html>

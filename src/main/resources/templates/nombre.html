@@ -1,0 +1,16 @@
+<html>
+	<head>
+		<title>Tienda de bebidas españolas</title>
+	</head>
+	<body>
+		<h1>Tienda de bebidas españolas</h1>
+		<form th:action="@{/entrar}" method="POST" th:object="${cliente}">
+			<label for="nombre">Escribe tu nombre para empezar la compra:</label>
+			<br>
+			<input type="text" id="nombre" th:field="*{nombre}">
+			<br>
+			<p th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
+			<button type="submit">Entrar</button>
+		</form>
+	</body>
+</html>
